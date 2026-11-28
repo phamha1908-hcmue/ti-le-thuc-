@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luyện tập: Tỉ lệ thức – Toán 7</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#5b657a;--ac:#2f6fed;--ok:#1b8a4b;--no:#c93636;--bd:#dde2ee;--hl:#eef3ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--card:#1b2030;--tx:#e8ecf5;--mu:#9aa5bd;--ac:#6b9bff;--ok:#4cc884;--no:#ff7b7b;--bd:#2e3550;--hl:#232b44;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12151d;--card:#1b2030;--tx:#e8ecf5;--mu:#9aa5bd;--ac:#6b9bff;--ok:#4cc884;--no:#ff7b7b;--bd:#2e3550;--hl:#232b44;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:.2em 0}
+.sub{color:var(--mu);margin:0 0 16px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--bd)}
+.prog{flex:1;height:8px;background:var(--bd);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.sec{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin:16px 0}
+.sec h2{font-size:1.1rem;margin:0 0 4px;color:var(--ac)}
+.sec p.t{margin:0 0 8px;color:var(--mu)}
+.q{border-top:1px dashed var(--bd);padding:10px 0}
+.q:first-of-type{border-top:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.lab{font-weight:600;width:100%}
+input{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);width:170px;max-width:100%}
+button{font:inherit;padding:8px 14px;border:1px solid var(--ac);background:var(--ac);color:#fff;border-radius:8px;cursor:pointer}
+button.g{background:transparent;color:var(--ac)}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.sol{display:none;margin-top:8px;padding:8px 12px;background:var(--hl);border-radius:8px;color:var(--tx)}
+.sol.on{display:block}
+.hint{font-size:.85rem;color:var(--mu)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.2;font-size:.95em}
+.fr>span{padding:0 .25em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor}
+</style>
+</head>
+<body>
+<main>
+<h1>Luyện tập: Tỉ lệ thức</h1>
+<p class="sub">Toán 7 – Chương 6. Nhập đáp án rồi bấm Kiểm tra. Đề hiển thị phân số dạng gạch ngang; khi nhập đáp án bạn gõ <b>5/9</b>, số thập phân dùng dấu phẩy hoặc chấm, tỉ số viết dạng <b>a:b</b>.</p>
+<div class="bar"><span id="sc" class="fb">0/0</span><div class="prog"><i id="pg"></i></div><button class="g" id="rs">Làm lại</button></div>
+<div id="app"></div>
+<p class="hint">Gợi ý: với tỉ số, hãy đưa về số nguyên tối giản. Với ± hãy nhập nhiều đáp án, ví dụ <b>0,9; -0,9</b>.</p>
+</main>
+<script>
+// [nhãn, loại(r=tỉ số, n=số, x=chỉ xem đáp án), đáp án, lời giải]
+var P=[
+["Bài 1","Thay tỉ số sau bằng tỉ số giữa các số nguyên (tối giản).",[
+["a) 1,25 : 0,225","r","50:9","1,25 : 0,225 = 1250 : 225 = 50 : 9 (chia cả hai cho 25)."],
+["b) (−3/8) : 0,2","r","-15:8","(−3/8) : (1/5) = (−3/8)·5 = −15/8, tức là −15 : 8."],
+["c) 9/25 : 27/40","r","8:15","9/25 · 40/27 = 360/675 = 8/15, tức là 8 : 15."]]],
+["Bài 2","Thay tỉ số giữa các số hữu tỉ sau bằng tỉ số giữa các số nguyên (tối giản).",[
+["a) 3,75 : 18 3/4","r","1:5","18 3/4 = 18,75. Ta có 3,75 : 18,75 = 375 : 1875 = 1 : 5."],
+["b) 2,16 : 9,3","r","36:155","2,16 : 9,3 = 216 : 930 = 36 : 155 (chia cho 6)."]]],
+["Bài 5","Tìm x trong các tỉ lệ thức sau.",[
+["a) x/1,2 = 5/6","n","1","x = 1,2 · 5/6 = 6/6 = 1."],
+["b) 5/9 : x = 7/4 : 3/10","n","2/21","x = (5/9 · 3/10) : (7/4) = (1/6) · (4/7) = 2/21."]]],
+["Bài 6","Tìm x trong các tỉ lệ thức sau.",[
+["a) x/(−16) = (−9)/12","n","12","x = (−16)·(−9)/12 = 144/12 = 12."],
+["b) 27/x = (−9)/3","n","-9","x = 27·3/(−9) = −9."]]],
+["Bài 7","Tìm số hữu tỉ x trong các tỉ lệ thức sau.",[
+["a) x : 4 1/6 = 7 1/2 : 2 1/4","n","125/9","7 1/2 : 2 1/4 = 15/2 · 4/9 = 10/3. Vậy x = 25/6 · 10/3 = 125/9."],
+["c) 16 : x² = x : (−4)","n","-4","x³ = 16·(−4) = −64 nên x = −4."],
+["d) x : 0,27 = 3 : x (nhiều đáp án: cách nhau dấu ;)","n","0.9;-0.9","x² = 0,27·3 = 0,81 nên x = 0,9 hoặc x = −0,9."]]],
+["Bài 18","Khuyến mãi Tết: mua 5 hộp cam được tặng 2 hộp mứt. Muốn được tặng 14 hộp mứt thì cần mua bao nhiêu hộp cam?",[
+["Số hộp cam cần mua","n","35","x/5 = 14/2 nên x = 35 hộp."]]],
+["Bài 19","3 máy bơm chảy đầy bể cạn trong 2 giờ. Hỏi 6 máy bơm cùng chảy thì sau bao lâu đầy bể?",[
+["Số giờ","n","1","Số máy và thời gian tỉ lệ nghịch: 3·2 = 6·t nên t = 1 giờ."]]],
+["Bài 9","Cho 8/3 = 12/4,5. Hoán vị để được ba tỉ lệ thức khác.",[
+["Xem đáp án","x","8/12 = 3/4,5;  4,5/3 = 12/8;  4,5/12 = 3/8","Hoán vị ngoại tỉ hoặc trung tỉ của a/b = c/d."]]],
+["Bài 10","Lập tất cả các tỉ lệ thức có thể được.",[
+["a) Từ bốn số 3; 4; 15; 20","x","3/4 = 15/20;  3/15 = 4/20;  20/4 = 15/3;  20/15 = 4/3","Vì 3·20 = 4·15."],
+["b) Từ bốn trong năm số 2; 3; 5; 6; 9","x","2/3 = 6/9;  2/6 = 3/9;  9/3 = 6/2;  9/6 = 3/2","Chọn 2; 3; 6; 9 vì 2·9 = 3·6."]]],
+["Bài 12","A = {3; 9; 27; 81; 243}. Liệt kê các tỉ lệ thức có bốn số hạng khác nhau thuộc A (mỗi nhóm viết một tỉ lệ thức đại diện).",[
+["Xem đáp án","x","3/9 = 27/81;  3/27 = 9/81;  3/9 = 81/243;  3/81 = 9/243;  9/27 = 81/243;  9/81 = 27/243","Các bộ thoả mãn: {3,9,27,81}, {3,9,81,243}, {9,27,81,243} vì tích ngoại tỉ = tích trung tỉ (3·81 = 9·27; 3·243 = 9·81; 9·243 = 27·81)."]]]
+];
+var app=document.getElementById('app'),done=0,total=0,ok={};
+function num(s){s=String(s).trim().replace(/−/g,'-').replace(/,/g,'.').replace(/\s/g,'');if(!s)return NaN;var m=s.split('/');if(m.length==2){var a=+m[0],b=+m[1];return b?a/b:NaN}return m.length==1?+s:NaN}
+function nums(s){s=String(s).replace(/−/g,'-');if(/±/.test(s)){var v=num(s.replace('±',''));return[v,-v]}return s.split(/;|và|hoặc/).filter(function(x){return x.trim()}).map(num)}
+function gcd(a,b){return b?gcd(b,a%b):Math.abs(a)}
+function chk(t,ans,inp){
+ if(t=='n'){var e=nums(ans),g=nums(inp);if(!g.length||g.some(isNaN)||g.length!=e.length)return false;return e.every(function(x){return g.some(function(y){return Math.abs(x-y)<1e-6})})}
+ var p=String(inp).replace(/−/g,'-').replace(/,/g,'.').split(':'),q=ans.split(':').map(Number);
+ if(p.length!=2)return false;var a=+p[0],b=+p[1];if(isNaN(a)||isNaN(b)||!b||a%1||b%1)return false;
+ if(b<0){a=-a;b=-b}return gcd(a,b)==1&&a==q[0]&&b==q[1]}
+var NUM='(\\([^()]*\\)|[−-]?(?:\\d+(?:[,.]\\d+)?|[a-zA-Z²³]+))',FR=new RegExp(NUM+'/'+NUM,'g');
+function fr(s){return String(s).replace(FR,function(m,a,b){function u(t){return /^\(.*\)$/.test(t)?t.slice(1,-1):t}return '<span class="fr"><span>'+u(a)+'</span><span>'+u(b)+'</span></span>'})}
+var h='',id=0;
+P.forEach(function(s){h+='<section class="sec"><h2>'+s[0]+'</h2><p class="t">'+fr(s[1])+'</p>';
+ s[2].forEach(function(q){var k='q'+(id++);if(q[1]!='x')total++;
+  h+='<div class="q" id="'+k+'"><div class="lab">'+fr(q[0])+'</div><div class="row">';
+  if(q[1]!='x')h+='<input aria-label="Đáp án" placeholder="'+(q[1]=='r'?'a:b':'đáp án')+'"><button data-c="'+k+'">Kiểm tra</button>';
+  h+='<button class="g" data-s="'+k+'">'+(q[1]=='x'?'Xem đáp án':'Lời giải')+'</button><span class="fb"></span></div><div class="sol">'+(q[1]=='x'?'<b>'+fr(q[2])+'</b><br>':'')+fr(q[3])+'</div></div>'});
+ h+='</section>'});
+app.innerHTML=h;
+function upd(){document.getElementById('sc').textContent=done+'/'+total;document.getElementById('pg').style.width=(total?done/total*100:0)+'%'}
+upd();
+var flat=[];P.forEach(function(s){s[2].forEach(function(q){flat.push(q)})});
+app.addEventListener('click',function(e){var b=e.target;
+ if(b.dataset.s){document.querySelector('#'+b.dataset.s+' .sol').classList.toggle('on')}
+ if(b.dataset.c){var k=b.dataset.c,q=flat[+k.slice(1)],el=document.getElementById(k),fb=el.querySelector('.fb'),v=el.querySelector('input').value;
+  if(chk(q[1],q[2],v)){fb.textContent='Đúng rồi!';fb.className='fb ok';if(!ok[k]){ok[k]=1;done++;upd()}}
+  else{fb.textContent='Chưa đúng, thử lại nhé.';fb.className='fb no'}}});
+document.getElementById('rs').onclick=function(){done=0;ok={};upd();app.querySelectorAll('input').forEach(function(i){i.value=''});app.querySelectorAll('.fb').forEach(function(f){f.textContent=''});app.querySelectorAll('.sol').forEach(function(s){s.classList.remove('on')})};
+</script>
+</body>
+</html>
